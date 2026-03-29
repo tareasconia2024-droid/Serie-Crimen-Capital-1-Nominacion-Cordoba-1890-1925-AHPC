@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}AHPC – Serie Crimen Capital 1890–1925{% endblock %}
+
+{% block extra_css %}
+<style>
+.hero {
+  text-align: center;
+  padding: 4rem 1rem 3rem;
+  background: linear-gradient(180deg, rgba(26,18,9,0.03) 0%, transparent 100%);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sepia); margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: var(--ink); line-height: 1.15;
+}
+.hero h1 em { color: var(--red-dark); font-style: italic; }
+.hero-sub {
+  font-size: 1.15rem; color: var(--sepia);
+  font-style: italic; margin-top: 0.8rem; max-width: 600px; margin-left: auto; margin-right: auto;
+}
+.hero-actions { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem; margin-bottom: 3rem;
+}
+.stat-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--sepia), var(--sepia-light));
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 700;
+  color: var(--ink); line-height: 1;
+}
+.stat-label {
+  font-family: 'Crimson Text', serif;
+  font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sepia); margin-top: 0.4rem;
+}
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 700px) { .info-grid { grid-template-columns: 1fr; } }
+.info-block h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; margin-bottom: 0.8rem;
+  color: var(--ink); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem;
+}
+.info-block p { font-size: 1rem; line-height: 1.7; color: #3a2e1a; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <p class="hero-eyebrow">Archivo Histórico de la Provincia de Córdoba</p>
+  <h1>Serie <em>Crimen Capital</em><br>1° Nominación</h1>
+  <p class="hero-sub">Inventario correlativo de expedientes judiciales del Poder Judicial de Córdoba</p>
+  <div class="hero-actions">
+    <a href="/buscar" class="btn">Buscar expedientes</a>
+    <a href="/estadisticas" class="btn btn-outline">Ver estadísticas</a>
+  </div>
+</div>
+
+<main>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">{{ "{:,}".format(total).replace(",",".") }}</div>
+      <div class="stat-label">Expedientes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ anio_inicio }}</div>
+      <div class="stat-label">Primer año</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ anio_fin }}</div>
+      <div class="stat-label">Último año</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ legajos }}</div>
+      <div class="stat-label">Legajos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">{{ "{:,}".format(tipos).replace(",",".") }}</div>
+      <div class="stat-label">Causas distintas</div>
+    </div>
+  </div>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <div class="info-grid">
+    <div class="info-block card">
+      <h3>Sobre esta serie documental</h3>
+      <p>
+        La Serie Crimen Capital 1° Nominación comprende los expedientes judiciales tramitados ante
+        los Juzgados del Crimen de la ciudad de Córdoba entre 1890 y 1925.
+        Constituye un testimonio único de la justicia penal durante el período de modernización
+        institucional de la Provincia.
+      </p>
+    </div>
+    <div class="info-block card">
+      <h3>Cómo usar este índice</h3>
+      <p>
+        Busque por nombre de las partes, tipo de causa, rango de años o legajo.
+        Cada registro indica el año, legajo, expediente, partes intervinientes y causa.
+        Los resultados pueden exportarse en formato PDF para su consulta y cita.
+      </p>
+    </div>
+  </div>
+</main>
+{% endblock %}

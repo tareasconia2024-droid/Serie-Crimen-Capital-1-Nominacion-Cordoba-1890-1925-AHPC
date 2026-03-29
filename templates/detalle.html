@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Expediente #{{ reg.id }} – AHPC{% endblock %}
+
+{% block extra_css %}
+<style>
+.detalle-wrap { max-width: 780px; margin: 0 auto; }
+.back-link {
+  font-size: 0.9rem; color: var(--sepia);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-bottom: 1.5rem;
+}
+.back-link:hover { color: var(--ink); }
+.detalle-card {
+  background: var(--parchment);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+}
+.detalle-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.2rem; margin-bottom: 2rem;
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;
+}
+.detalle-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; color: var(--ink);
+}
+.detalle-header .ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem; color: var(--sepia);
+  background: rgba(196,169,106,0.15);
+  padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+}
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 600px) { .fields { grid-template-columns: 1fr; } }
+.field-full { grid-column: 1 / -1; }
+.field-label {
+  font-family: 'Crimson Text', serif;
+  font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--sepia); margin-bottom: 0.3rem;
+}
+.field-value {
+  font-size: 1.05rem; color: var(--ink); line-height: 1.5;
+  padding: 0.6rem 0.8rem;
+  background: var(--cream); border: 1px solid rgba(196,169,106,0.4);
+  min-height: 2.4rem;
+}
+.field-empty { color: #a0906a; font-style: italic; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+  <div class="detalle-wrap">
+    <a class="back-link" href="/buscar">← Volver a la búsqueda</a>
+
+    <div class="detalle-card">
+      <div class="detalle-header">
+        <h1>Expediente judicial</h1>
+        <span class="ref">ID {{ reg.id }}</span>
+      </div>
+
+      <div class="fields">
+        <div>
+          <div class="field-label">Año</div>
+          <div class="field-value">{{ reg.anio or '–' }}</div>
+        </div>
+        <div>
+          <div class="field-label">Legajo</div>
+          <div class="field-value">{{ reg.legajo or '–' }}</div>
+        </div>
+        <div>
+          <div class="field-label">Expediente</div>
+          <div class="field-value">{{ reg.expediente or '–' }}</div>
+        </div>
+        <div>
+          <div class="field-label">Serie</div>
+          <div class="field-value">{{ reg.serie or 'Crimen Capital 1° Nominación' }}</div>
+        </div>
+        <div class="field-full">
+          <div class="field-label">Partes / Acusados</div>
+          <div class="field-value">{{ reg.partes or '–' }}</div>
+        </div>
+        <div class="field-full">
+          <div class="field-label">Causa</div>
+          <div class="field-value">{{ reg.causa or '–' }}</div>
+        </div>
+        <div class="field-full">
+          <div class="field-label">Fondo</div>
+          <div class="field-value">{{ reg.fondo or 'Poder Judicial de la Provincia de Córdoba' }}</div>
+        </div>
+        <div>
+          <div class="field-label">Subfondo</div>
+          <div class="field-value">{{ reg.subfondo or 'Juzgados del Crimen' }}</div>
+        </div>
+        <div>
+          <div class="field-label">N° Inventario</div>
+          <div class="field-value">{{ reg.n_inventario or '–' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

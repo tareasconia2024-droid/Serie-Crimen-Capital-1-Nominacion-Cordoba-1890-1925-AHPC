@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Estadísticas – AHPC Crimen Capital{% endblock %}
+
+{% block extra_css %}
+<style>
+.stats-section { margin-bottom: 3rem; }
+.stats-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.bar-chart { display: flex; flex-direction: column; gap: 0.5rem; }
+.bar-row { display: flex; align-items: center; gap: 0.8rem; font-size: 0.9rem; }
+.bar-label { width: 160px; text-align: right; flex-shrink: 0; color: var(--sepia); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-label.year { font-family: 'JetBrains Mono', monospace; font-style: normal; font-size: 0.8rem; width: 50px; }
+.bar-track { flex: 1; background: rgba(196,169,106,0.15); height: 22px; position: relative; border: 1px solid rgba(196,169,106,0.3); }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--ink), var(--sepia)); transition: width 0.8s ease; }
+.bar-val { width: 45px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--sepia); flex-shrink: 0; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+
+.card-bg { background: var(--parchment); border: 1px solid var(--border); padding: 1.5rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+  <div class="page-header">
+    <h1>Estadísticas del fondo</h1>
+    <p>Análisis cuantitativo de los expedientes 1890–1925</p>
+  </div>
+
+  <!-- DÉCADAS -->
+  <div class="stats-section card-bg" style="margin-bottom:2rem">
+    <h2>Expedientes por década</h2>
+    {% set max_dec = decadas|map(attribute='total')|max %}
+    <div class="bar-chart">
+      {% for d in decadas %}
+      <div class="bar-row">
+        <span class="bar-label year">{{ d.decada }}s</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:{{ (d.total / max_dec * 100)|round(1) }}%"></div>
+        </div>
+        <span class="bar-val">{{ d.total }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="two-col">
+    <!-- TOP CAUSAS -->
+    <div class="stats-section card-bg">
+      <h2>Causas más frecuentes</h2>
+      {% set max_c = top_causas|map(attribute='total')|max %}
+      <div class="bar-chart">
+        {% for c in top_causas %}
+        <div class="bar-row">
+          <span class="bar-label" title="{{ c.causa }}">{{ c.causa }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:{{ (c.total / max_c * 100)|round(1) }}%"></div>
+          </div>
+          <span class="bar-val">{{ c.total }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- TOP PARTES -->
+    <div class="stats-section card-bg">
+      <h2>Partes más citadas</h2>
+      {% set max_p = top_partes|map(attribute='total')|max %}
+      <div class="bar-chart">
+        {% for p in top_partes %}
+        <div class="bar-row">
+          <span class="bar-label" title="{{ p.partes }}">{{ p.partes }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:{{ (p.total / max_p * 100)|round(1) }}%"></div>
+          </div>
+          <span class="bar-val">{{ p.total }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
